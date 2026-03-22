@@ -1,13 +1,14 @@
 use std::{
     collections::hash_map::DefaultHasher,
     hash::{Hash, Hasher},
-    io,
+    io::{self, Write},
 };
 
 use clap::Parser;
 use rand::{RngExt, SeedableRng, rngs::StdRng, seq::SliceRandom};
 
 fn input() -> String {
+    _ = io::stdout().flush();
     let mut input = String::new();
     io::stdin()
         .read_line(&mut input)
@@ -48,7 +49,10 @@ fn generate() {
     let input: i32 = input()
         .parse()
         .unwrap();
-    println!("Server selected: {}", sel[0]);
+    println!(
+        "Server selected: {}",
+        sel[0]
+    );
     if sel[0] == input {
         println!("You win!");
     } else {
@@ -65,7 +69,7 @@ fn verify() {
     let seed = input()
         .parse::<u64>()
         .unwrap();
-    println!("Enter hashed seed: ");
+    print!("Enter hashed seed: ");
     let hashed = input()
         .parse::<u64>()
         .unwrap();
@@ -75,7 +79,10 @@ fn verify() {
         println!("Hashed seed matches!");
         let mut rng = StdRng::seed_from_u64(seed);
         sel.shuffle(&mut rng);
-        println!("Shuffled selection: {}", sel[0]);
+        println!(
+            "Shuffled selection: {}",
+            sel[0]
+        );
     } else {
         println!("Hashed seed does not match!");
         println!("Quitting");
@@ -85,8 +92,14 @@ fn verify() {
 fn main() {
     let args = Args::parse();
     if args.r#gen {
-        println!("{:#?}", generate());
+        println!(
+            "{:#?}",
+            generate()
+        );
     } else if args.verify {
-        println!("{:#?}", verify());
+        println!(
+            "{:#?}",
+            verify()
+        );
     }
 }
